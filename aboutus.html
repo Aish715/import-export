@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAGS Export & Import</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+   
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <style>
+        header .container {
+  padding-top: 1rem !important;   /* 16px */
+  padding-bottom: 1rem !important; /* 16px */
+}
+
+        /* Basic Animations */
+.content-left-section {
+    opacity: 0;
+    transform: translateX(-50px);
+    animation: slideInFade 1s ease-out 0.3s forwards;
+}
+
+.content-right-section {
+    opacity: 0;
+    transform: translateX(50px);
+    animation: slideInFade 1s ease-out 0.5s forwards;
+}
+
+.content-company-info {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: slideUpFade 0.8s ease-out 1s forwards;
+}
+
+.content-services {
+    opacity: 0;
+    transform: scale(0.9);
+    animation: scaleInFade 0.8s ease-out 1.2s forwards;
+}
+
+.content-h1 {
+    opacity: 0;
+    transform: translateY(-20px);
+    animation: slideDownFade 0.8s ease-out 0.8s forwards;
+}
+
+@keyframes slideInFade {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideUpFade {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideDownFade {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scaleInFade {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.content-support-section {
+    opacity: 0;
+    transform: translateY(50px);
+    animation: slideUpFade 1s ease-out 1.5s forwards;
+}
+
+.content-support-item {
+    opacity: 0;
+    transform: translateX(-30px);
+    animation: slideInFade 0.6s ease-out forwards;
+}
+
+.content-support-item:nth-child(1) { animation-delay: 2s; }
+.content-support-item:nth-child(2) { animation-delay: 2.2s; }
+.content-support-item:nth-child(3) { animation-delay: 2.4s; }
+.content-support-item:nth-child(4) { animation-delay: 2.6s; }
+.content-support-item:nth-child(5) { animation-delay: 2.8s; }
+        /* Reset only for main content, not header */
+        .main-content * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .main-content {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #191414;
+            background-color: white;
+            padding: 40px 20px;
+        }
+
+        .page-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+
+        .content-left-section {
+            padding: 60px;
+        }
+
+        .content-right-section {
+            padding: 60px;
+            background-color: #fafafa;
+        }
+
+        .content-h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            color: #191414;
+        }
+
+        .content-h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: #191414;
+        }
+
+        .content-h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #191414;
+        }
+
+        .content-p {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #191414;
+        }
+
+        .content-company-info {
+            margin-bottom: 40px;
+        }
+
+        .content-company-info .content-h3 {
+            color: #191414;
+            font-weight: 600;
+        }
+
+        .content-company-info .content-p {
+            color: #727272;
+            margin-bottom: 5px;
+        }
+
+        .content-support-section {
+            grid-column: 1 / -1;
+            padding: 60px;
+            background: white;
+        }
+
+        .content-support-list {
+            margin-top: 30px;
+        }
+
+        .content-support-item {
+            margin-bottom: 25px;
+        }
+
+        .content-support-item .content-h3 {
+            display: inline;
+            font-weight: 600;
+        }
+
+        .content-support-item a {
+            color: #1db954;
+            text-decoration: none;
+        }
+
+        .content-support-item a:hover {
+            text-decoration: underline;
+        }
+
+        .content-global-section {
+            grid-column: 1 / -1;
+            padding: 60px;
+            background: #fafafa;
+        }
+
+        .content-offices-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .content-office {
+            margin-bottom: 30px;
+        }
+
+        .content-office .content-h3 {
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .content-office .content-p {
+            color: #727272;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+       
+.hero-bg {
+            position: relative;
+            height: 70vh;
+            min-height: 500px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            animation: slideshow 18s infinite;
+            z-index: 1;
+        }
+
+        @keyframes slideshow {
+            0%, 33.33% {
+                background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                                url('/importexp/miikka-luotio--lF-s4zNo4E-unsplash.jpg');
+            }
+            33.34%, 66.66% {
+                background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                                url('/importexp/transport-logistics-products.jpg');
+            }
+            66.67%, 100% {
+                background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                                url('/importexp/logistics-means-transport-together-with-technological-futuristic-holograms.jpg');
+            }
+        }
+
+        .relative {
+            position: relative;
+        }
+
+        .z-10 {
+            z-index: 10;
+        }
+
+        .max-w-screen-xl {
+            max-width: 1280px;
+        }
+
+        .px-4 {
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+        .py-32 {
+            padding-top: 4rem;
+            padding-bottom: 4rem;
+        }
+
+        @media (max-width: 767px) {
+            .hero-bg {
+                height: 60vh;
+                min-height: 400px;
+            }
+            
+            .py-32 {
+                padding-top: 2rem;
+                padding-bottom: 2rem;
+            }
+            
+            .text-4xl {
+                font-size: 1.875rem;
+                line-height: 2.25rem;
+            }
+            
+            .mb-6 {
+                margin-bottom: 1rem;
+            }
+            
+            .mb-8 {
+                margin-bottom: 1.5rem;
+            }
+        }
+
+        .mx-auto {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .max-w-4xl {
+            max-width: 56rem;
+        }
+
+        .mb-6 {
+            margin-bottom: 1.5rem;
+        }
+
+        .text-4xl {
+            font-size: 2.25rem;
+            line-height: 2.5rem;
+        }
+
+        .font-extrabold {
+            font-weight: 800;
+        }
+
+        .tracking-tight {
+            letter-spacing: -0.025em;
+        }
+
+        .leading-none {
+            line-height: 1;
+        }
+
+        .text-white {
+            color: rgb(255 255 255);
+        }
+
+        .max-w-2xl {
+            max-width: 42rem;
+        }
+
+        .mb-8 {
+            margin-bottom: 2rem;
+        }
+
+        .font-light {
+            font-weight: 300;
+        }
+
+        .text-gray-200 {
+            color: rgb(229 231 235);
+        }
+
+        @media (min-width: 768px) {
+            .md\:text-5xl {
+                font-size: 3rem;
+                line-height: 1;
+            }
+            
+            .md\:text-lg {
+                font-size: 1.125rem;
+                line-height: 1.75rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .lg\:py-40 {
+                padding-top: 6rem;
+                padding-bottom: 6rem;
+            }
+            
+            .lg\:mb-12 {
+                margin-bottom: 3rem;
+            }
+            
+            .lg\:text-xl {
+                font-size: 1.25rem;
+                line-height: 1.75rem;
+            }
+        }
+
+        @media (min-width: 1280px) {
+            .xl\:text-6xl {
+                font-size: 3.75rem;
+                line-height: 1;
+            }
+        }
+
+
+        @media (max-width: 768px) {
+            .page-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .content-left-section,
+            .content-right-section,
+            .content-support-section,
+            .content-global-section {
+                padding: 30px;
+            }
+            
+            .content-h1 {
+                font-size: 36px;
+            }
+            
+            .content-h2 {
+                font-size: 28px;
+            }
+            
+            .content-offices-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="home-page"x-data="{ sidebarOpen: false }" @keydown.escape="sidebarOpen = false">
+  
+<!-- header -->
+
+<header class="sticky top-0 z-50 bg-white-600  dark:text-white body-font shadow-md"></header>
+
+        <div class="container mx-auto flex flex-wrap py-8 px-5 items-center">
+            <!-- Mobile Menu Button (visible only on small screens, positioned first) -->
+            <button @click="sidebarOpen = true" class="md:hidden mr-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-200">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <line x1="3" y1="12" x2="21" y2="12"/>
+                    <line x1="3" y1="18" x2="21" y2="18"/>
+                </svg>
+            </button>
+
+            <!-- Logo -->
+<a href="/importexp/index.html" class="flex items-center h-10">
+  <img 
+    src="/importexp/gg.png" 
+    alt="MAGS Logo" 
+    class="h-full w-auto object-contain" 
+  />
+</a>
+
+
+            <!-- Desktop Navigation - Centered -->
+            <nav class="flex-1 hidden md:flex flex-wrap items-center text-base justify-center">
+                <a href="/importexp/index.html" class="mx-4 hover:text-blue-900 dark:hover:text-blue-400 inline-flex items-center text-sm transition-colors duration-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-1">
+                        <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/>
+                        <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                    </svg>
+                    Home
+                </a>
+
+                <a href="/importexp/aboutus.html" class="mx-4 hover:text-blue-900 dark:hover:text-blue-400 inline-flex items-center text-sm transition-colors duration-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mr-1">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 16v-4"/>
+                        <path d="M12 8h.01"/>
+                    </svg>
+                    About us
+                </a>
+
+                <a href="#" class="mx-4 hover:text-blue-900 dark:hover:text-blue-400 inline-flex items-center text-sm transition-colors duration-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mr-1">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Z" />
+                    </svg>
+                    Company Profile
+                </a>
+
+                <a href="#" class="mx-4 hover:text-blue-900 dark:hover:text-blue-400 inline-flex items-center text-sm transition-colors duration-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mr-1">
+                        <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+                        <path d="m9 12 2 2 4-4"/>
+                    </svg>
+                    Certifications
+                </a>
+
+                <a href="/importexp/contactus.html" class="mx-4 hover:text-blue-900 dark:hover:text-blue-400 inline-flex items-center text-sm transition-colors duration-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mr-1">
+                        <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/>
+                        <rect x="2" y="4" width="20" height="16" rx="2"/>
+                    </svg>
+                    Contact us
+                </a>
+            </nav>
+
+            <!-- Google Translate - positioned at the very right with proper alignment -->
+            <div class="flex-shrink-0 ml-auto">
+                <div id="google_translate_element" class="flex items-center justify-end min-w-[120px]"></div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Mobile Sidebar Overlay -->
+    <div x-show="sidebarOpen" 
+         x-transition:enter="transition ease-out duration-300"
+         x-transition:enter-start="opacity-0" 
+         x-transition:enter-end="opacity-100"
+         x-transition:leave="transition ease-in duration-200"
+         x-transition:leave-start="opacity-100" 
+         x-transition:leave-end="opacity-0"
+         @click="sidebarOpen = false" 
+         class="fixed inset-0 bg-black bg-opacity-50 z-40"
+         style="display: none;"></div>
+    
+    <!-- Mobile Sidebar -->
+    <div x-show="sidebarOpen"
+         x-transition:enter="transition ease-out duration-300 transform"
+         x-transition:enter-start="-translate-x-full"
+         x-transition:enter-end="translate-x-0"
+         x-transition:leave="transition ease-in duration-200 transform"
+         x-transition:leave-start="translate-x-0"
+         x-transition:leave-end="-translate-x-full"
+         class="fixed top-0 left-0 bottom-0 z-50 w-64 h-full bg-white border-r border-gray-200 dark:bg-gray-900 dark:border-gray-700"
+         style="display: none;"
+         @click.away="sidebarOpen = false">
+        
+        <div class="relative flex flex-col h-full max-h-full">
+            <!-- Sidebar Header -->
+            <header class="p-4 flex justify-between items-center gap-x-2">
+                <div class="flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="w-8 h-8 text-white p-1.5 bg-indigo-500 rounded-full" viewBox="0 0 24 24">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                    </svg>
+                    <span class="ml-3 text-lg font-semibold text-gray-900 dark:text-white">MAGS Export&Import</span>
+                </div>
+                
+                <button @click="sidebarOpen = false" 
+                        class="flex justify-center items-center size-6 bg-gray-100 border border-gray-200 text-sm text-gray-600 hover:bg-gray-200 rounded-full focus:outline-none focus:bg-gray-200 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-700 dark:focus:bg-gray-700">
+                    <svg class="shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 6 6 18"/>
+                        <path d="m6 6 12 12"/>
+                    </svg>
+                    <span class="sr-only">Close</span>
+                </button>
+            </header>
+            
+            <!-- Sidebar Navigation -->
+            <nav class="h-full overflow-y-auto [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-track]:bg-gray-100 [&::-webkit-scrollbar-thumb]:bg-gray-300 dark:[&::-webkit-scrollbar-track]:bg-gray-700 dark:[&::-webkit-scrollbar-thumb]:bg-gray-500">
+                <div class="pb-0 px-2 w-full flex flex-col flex-wrap">
+                    <ul class="space-y-1">
+                        <li>
+                            <a @click="sidebarOpen = false" href="/importexp/index.html" class="flex items-center gap-x-3.5 py-2 px-2.5 bg-gray-100 text-sm text-gray-800 rounded-lg hover:bg-gray-200 focus:outline-none focus:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700 dark:focus:bg-gray-700 dark:text-white">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/>
+                                    <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                                </svg>
+                                Home
+                            </a>
+                        </li>
+                        
+                        <li>
+                            <a @click="sidebarOpen = false" href="/importexp/aboutus.html" class="w-full flex items-center gap-x-3.5 py-2 px-2.5 text-sm text-gray-800 rounded-lg hover:bg-gray-100 focus:outline-none focus:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800 dark:focus:bg-gray-800">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <path d="M12 16v-4"/>
+                                    <path d="M12 8h.01"/>
+                                </svg>
+                                About us
+                            </a>
+                        </li>
+                        
+                        <li>
+                            <a @click="sidebarOpen = false" href="#" class="w-full flex items-center gap-x-3.5 py-2 px-2.5 text-sm text-gray-800 rounded-lg hover:bg-gray-100 focus:outline-none focus:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800 dark:focus:bg-gray-800">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Z" />
+                                </svg>
+                                Company Profile
+                            </a>
+                        </li>
+                        
+                        <li>
+                            <a @click="sidebarOpen = false" href="#" class="w-full flex items-center gap-x-3.5 py-2 px-2.5 text-sm text-gray-800 rounded-lg hover:bg-gray-100 focus:outline-none focus:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800 dark:focus:bg-gray-800">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+                                    <path d="m9 12 2 2 4-4"/>
+                                </svg>
+                                Certifications
+                            </a>
+                        </li>
+                        
+                        <li>
+                            <a @click="sidebarOpen = false" href="/importexp/contactus.html" class="w-full flex items-center gap-x-3.5 py-2 px-2.5 text-sm text-gray-800 rounded-lg hover:bg-gray-100 focus:outline-none focus:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800 dark:focus:bg-gray-800">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/>
+                                    <rect x="2" y="4" width="20" height="16" rx="2"/>
+                                </svg>
+                                Contact us
+                            </a>
+                        </li>
+                        
+      
+                        
+                       
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </div>
+         
+    
+ <!-- Floating Chat Widget -->
+<div class="fixed bottom-5 right-5 flex flex-col items-end gap-3 z-50">
+  <!-- Email Icon Button -->
+  <a href="mailto:you@example.com" 
+     class="bg-green-600 hover:bg-green-500 text-white p-3 rounded-full shadow-lg transition-all duration-300">
+    <img src="https://img.icons8.com/ios/50/new-post--v1.png" alt="Email" class="w-6 h-6" />
+  </a>
+
+  <!-- WhatsApp Icon Button -->
+  <a href="https://wa.me/919999999999" target="_blank" 
+     class="bg-green-600 hover:bg-green-500 text-white p-3 rounded-full shadow-lg transition-all duration-300">
+    <img src="https://img.icons8.com/color/48/whatsapp--v1.png" alt="WhatsApp" class="w-6 h-6" />
+  </a>
+</div>
+
+    <!-- Hero Section -->
+ <!-- hero -->
+ <section class="hero-bg relative">
+        <div class="relative z-10 max-w-screen-xl px-4 py-32 mx-auto lg:py-40 text-center">
+            <div class="max-w-4xl mx-auto">
+                <h1 class="mb-6 text-4xl font-extrabold tracking-tight leading-none md:text-5xl xl:text-6xl text-white">
+                    Quality. Trust. Solutions.
+                </h1>
+               
+                <p class="max-w-2xl mx-auto mb-8 font-light text-gray-200 lg:mb-12 md:text-lg lg:text-xl">
+                    MAGS Export & Import - Your trusted global trading partner connecting businesses worldwide
+                </p>
+            </div>
+        </div> 
+    </section>
+
+    <!-- Main Content Section -->
+ 
+    <section id="about" class="main-content">
+        <div class="page-container">
+            <!-- Left Section - About Us -->
+            <div class="content-left-section shadow-md">
+                <h1 class="content-h1">About Us</h1>
+                <p class="content-p">
+                    MAGS Export Import is a global trading company committed to delivering reliable, efficient, and flexible import-export solutions. With a strong international network and a focus on quality and transparency, we connect businesses worldwide across a wide range of industries.
+                </p>
+                <p class="content-p">
+                    We are not limited to any single product category — our operations span across agriculture, manufacturing, consumer goods, and more, adapting to market needs and client demands. This versatility allows us to respond quickly to opportunities and provide customized sourcing and distribution solutions.
+                </p>
+                <p class="content-p">
+                    Our core strengths include global logistics and supply chain expertise, trusted partnerships with suppliers and buyers worldwide, and a commitment to compliance, quality assurance, and timely delivery.
+                </p>
+                <p class="content-p">
+                    At MAGS Export Import, we prioritize long-term relationships and client satisfaction. Whether you're sourcing products or expanding into new markets, we are your trusted trade partner.
+                </p>
+                <p class="content-p">
+                    Global reach. Local expertise. Unlimited possibilities.
+                </p>
+            </div>
+
+            <!-- Right Section - Company Info -->
+            <div class="content-right-section shadow-md">
+                <h2 class="content-h2">MAGS Export Import</h2>
+                <div class="content-company-info">
+                    <h3 class="content-h3">MAGS Export Import Office</h3>
+                    <p class="content-p">124/109,L-Block</p>
+                    <p class="content-p">Govind Nagar,Kanpur</p>
+                    <p class="content-p">Uttar Pradesh, 202006</p>
+                    <p class="content-p">India.</p>
+                    <p class="content-p">GST no: To be updated...</p>
+                    <p class="content-p">office@magsexport.com</p>
+                    <p class="content-p">+91 7843901664</p>
+                </div>
+
+                <h2 class="content-h2">Our Services</h2>
+                <div class="content-company-info">
+                    <h3 class="content-h3">Export Services</h3>
+                    <p class="content-p">• Agricultural Products</p>
+                    <p class="content-p">• Manufactured Goods</p>
+                    <p class="content-p">• Consumer Electronics</p>
+                    <p class="content-p">• Textiles & Apparel</p>
+                    
+                    <h3 class="content-h3 mt-6">Import Services</h3>
+                    <p class="content-p">• Raw Materials</p>
+                    <p class="content-p">• Industrial Equipment</p>
+                    <p class="content-p">• Technology Products</p>
+                    <p class="content-p">• Specialty Chemicals</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Global Offices Section -->
+       
+        <!-- Support Section -->
+        <div class="content-support-section shadow-lg">
+            <h2 class="content-h2">Customer Support & Resources</h2>
+            <p class="content-p">We're here to support your global trade journey with comprehensive resources and dedicated assistance.</p>
+            
+            <div class="content-support-list">
+                <div class="content-support-item">
+                    <h3 class="content-h3">24/7 Customer Support:</h3>
+                    <span class="content-p">Our dedicated support team is available around the clock to assist with your trade inquiries and logistics needs. Contact us at <a href="mailto:support@magsexport.com">support@magsexport.com</a> or call our hotline +91 120 456 7890.</span>
+                </div>
+                
+                <div class="content-support-item">
+                    <h3 class="content-h3">Trade Documentation:</h3>
+                    <span class="content-p">We handle all import-export documentation, customs clearance, and regulatory compliance to ensure smooth transactions across international borders.</span>
+                </div>
+                
+                <div class="content-support-item">
+                    <h3 class="content-h3">Logistics & Shipping:</h3>
+                    <span class="content-p">Our comprehensive logistics network ensures timely delivery with real-time tracking, warehousing solutions, and multiple shipping options to meet your requirements.</span>
+                </div>
+                
+                <div class="content-support-item">
+                    <h3 class="content-h3">Quality Assurance:</h3>
+                    <span class="content-p">Every product undergoes rigorous quality checks and certification processes to meet international standards and your specific requirements.</span>
+                </div>
+                
+                <div class="content-support-item">
+                    <h3 class="content-h3">Market Intelligence:</h3>
+                    <span class="content-p">Access our market research and intelligence services to make informed decisions about global trade opportunities and market trends.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white lg:grid lg:grid-cols-5 dark:bg-gray-900">
+  <div class="relative block h-24 lg:col-span-1 lg:h-full">
+    <img
+      src="https://images.unsplash.com/photo-1642370324100-324b21fab3a9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1548&q=80"
+      alt="Footer Image"
+      class="absolute inset-0 h-full w-full object-cover"
+    />
+  </div>
+
+  <div class="px-4 py-16 sm:px-6 lg:col-span-4 lg:px-8">
+    <div class="grid grid-cols-1 gap-8 sm:grid-cols-2">
+      <div>
+        <p>
+          <span class="text-xs tracking-wide text-gray-500 uppercase dark:text-gray-400">
+            Contact Us
+          </span>
+
+          <a
+            href="tel:+917843901664"
+            class="block text-2xl font-medium text-gray-900 hover:opacity-75 sm:text-3xl dark:text-white"
+          >
+            +91 7843-901-664
+          </a>
+        </p>
+
+        <ul class="mt-8 space-y-1 text-sm text-gray-700 dark:text-gray-200">
+          <li>Mon - Fri: 9am - 6pm</li>
+          <li>Sat - Sun: 10am - 4pm</li>
+        </ul>
+
+        <ul class="mt-8 flex gap-6">
+          <li>
+            <a
+              href="https://facebook.com/yourpage"
+              rel="noreferrer"
+              target="_blank"
+              class="text-gray-700 transition hover:opacity-75 dark:text-gray-200"
+              aria-label="Facebook"
+            >
+              <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill-rule="evenodd"
+                  d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://instagram.com/yourprofile"
+              rel="noreferrer"
+              target="_blank"
+              class="text-gray-700 transition hover:opacity-75 dark:text-gray-200"
+              aria-label="Instagram"
+            >
+              <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill-rule="evenodd"
+                  d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://twitter.com/yourhandle"
+              rel="noreferrer"
+              target="_blank"
+              class="text-gray-700 transition hover:opacity-75 dark:text-gray-200"
+              aria-label="Twitter"
+            >
+              <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.482A4.072 4.072 0 012 9.713v.051a4.106 4.106 0 003.292 4.022 4.093 4.093 0 01-1.852.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407 11.616 11.616 0 008.29 20.251z"
+                />
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="mt-6 lg:mt-0 lg:flex-1">
+                <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+                    <div>
+                        <h3 class="text-gray-700 uppercase dark:text-white">About</h3>
+                        <a href="#" class="block mt-2 text-sm text-gray-600 dark:text-gray-400 hover:underline">Company</a>
+                        <a href="#" class="block mt-2 text-sm text-gray-600 dark:text-gray-400 hover:underline">community</a>
+                        <a href="#" class="block mt-2 text-sm text-gray-600 dark:text-gray-400 hover:underline">Careers</a>
+                    </div>
+
+                    <div>
+                        <h3 class="text-gray-700 uppercase dark:text-white">Blog</h3>
+                        <a href="#" class="block mt-2 text-sm text-gray-600 dark:text-gray-400 hover:underline">Tec</a>
+                        <a href="#" class="block mt-2 text-sm text-gray-600 dark:text-gray-400 hover:underline">Music</a>
+                        <a href="#" class="block mt-2 text-sm text-gray-600 dark:text-gray-400 hover:underline">Videos</a>
+                    </div>
+
+                    <div>
+                        <h3 class="text-gray-700 uppercase dark:text-white">Products</h3>
+                        <a href="#" class="block mt-2 text-sm text-gray-600 dark:text-gray-400 hover:underline">Mega cloud</a>
+                        <a href="#" class="block mt-2 text-sm text-gray-600 dark:text-gray-400 hover:underline">Aperion UI</a>
+                        <a href="#" class="block mt-2 text-sm text-gray-600 dark:text-gray-400 hover:underline">Meraki UI</a>
+                    </div>
+
+                    <div>
+                        <h3 class="text-gray-700 uppercase dark:text-white">Contact</h3>
+                        <span class="block mt-2 text-sm text-gray-600 dark:text-gray-400 hover:underline">+1 526 654 8965</span>
+                        <span class="block mt-2 text-sm text-gray-600 dark:text-gray-400 hover:underline">example@email.com</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <hr class="h-px my-6 bg-gray-200 border-none dark:bg-gray-700">
+
+        <div>
+            <p class="text-center text-gray-500 dark:text-gray-400">© Brand 2020 - All rights reserved</p>
+        </div>
+    </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
